@@ -1597,7 +1597,13 @@ function makeWindowObject() {
 
     return window;
 }
-window = lib.makeDefaultDict({"cookies" : {}}, makeWindowObject());
+var window;
+if (argv["no-fake-elements"]) {
+    window = makeWindowObject();
+}
+else {
+    window = lib.makeDefaultDict({"cookies" : {}}, makeWindowObject());
+}
 window.self = window;
 window.top = window;
 self = window;
@@ -2774,6 +2780,19 @@ const _crypto = {
         return "550e8400-e29b-41d4-a716-946658440103";
     },
     subtle: fullCrypto.subtle,
+};
+
+// Stubbed electron class.
+const _electron = {
+    // For debugging.
+    __name: "_electron",
+    app: {
+        __name: "_electron.app",
+        setLoginItemSettings: function () {},
+        getPath: function () {
+            return "C:/Users/legituser/Downloads";
+        },
+    },
 };
 
 // Stubbed MutationObserver class.

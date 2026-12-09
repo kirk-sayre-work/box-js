@@ -61,6 +61,7 @@ function require(arg) {
         "tls" : _tls,
         "util" : _util,
         "crypto" : _crypto,
+        "electron" : _electron,
     }
     if (typeof overrides[arg] !== "undefined") return overrides[arg];
     try {
