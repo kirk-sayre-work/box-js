@@ -12,6 +12,7 @@ processes.__name = "Win32_Process";
 const tables = {
     antivirusproduct: [],
     win32_computersystemproduct: [],
+    win32_bios: [],
     win32_logicaldisk: [{ // dirty patch by @ALange
         deviceid: "C:",
         drivetype: 3,

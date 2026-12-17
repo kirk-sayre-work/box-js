@@ -2792,6 +2792,14 @@ const _electron = {
         getPath: function () {
             return "C:/Users/legituser/Downloads";
         },
+        disableHardwareAcceleration: function () {},
+        quit: function () {},
+        on: function(event, f) {
+            f();
+        },
+        whenReady: function() {
+            return __stubbed_then;
+        },
     },
 };
 
@@ -3373,3 +3381,6 @@ const Bun = {
 
 // bogus.
 var bp = "";
+
+// Close HTA window?
+function close() {};
