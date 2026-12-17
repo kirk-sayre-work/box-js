@@ -2792,6 +2792,8 @@ const _electron = {
         getPath: function () {
             return "C:/Users/legituser/Downloads";
         },
+        setPath: function () { },
+        setName: function () { },
         disableHardwareAcceleration: function () {},
         quit: function () {},
         on: function(event, f) {
@@ -2799,6 +2801,12 @@ const _electron = {
         },
         whenReady: function() {
             return __stubbed_then;
+        },
+        requestSingleInstanceLock: function() { return false; },
+    },
+    ipcMain: {
+        handle: function(event, f) {
+            f("arg1", "arg2", "arg3", "arg4", "arg5");
         },
     },
 };
