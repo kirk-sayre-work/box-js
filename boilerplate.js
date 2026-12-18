@@ -1842,9 +1842,16 @@ jQuery.getJSON = function(url) {
     logIOC('JQuery.getJSON()', {url}, "The script called JQuery.getJSON()");
     logUrl('JQuery.getJSON()', url);
 };
-jQuery.get = function(url) {
+jQuery.get = function(url, f) {
     logIOC('JQuery.get()', {url}, "The script called JQuery.get()");
     logUrl('JQuery.get()', url);
+    if (f) {
+        try {
+            f("fake");
+        }
+        catch (e) {
+        }
+    }
 };
 // Looks like that can be a window field.
 window.jQuery = jQuery
@@ -3392,3 +3399,8 @@ var bp = "";
 
 // Close HTA window?
 function close() {};
+
+// Clipboard copy function.
+function unsecuredCopyToClipboard(txt) {
+    logIOC('Clipboard', txt, "The script pasted text into the clipboard.");
+}
