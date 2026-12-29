@@ -1305,7 +1305,9 @@ class URL {
         if (typeof(url) == "undefined") url = "???";
         url = "" + url;
         if (!url.startsWith("http://") && !url.startsWith("https://")) url = "https://" + url;
-        this.url = url + base;
+        url = url.replace(":////", "://").replace(":///", "://");
+        //this.url = url + "/" + base;
+        this.url = url;
         this.hostname = "???";
         this.pathname = '/and/i/have/a/path.php';
         const startHost = this.url.indexOf("://");
